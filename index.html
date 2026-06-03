@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diesel Tracker — Access Bank Sango-Ota</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div>
+      <div class="eyebrow">Access Bank PLC · Sango-Ota Branch</div>
+      <h1>Diesel Tracker</h1>
+      <div class="sub" id="today-str"></div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal()">+ Log Entry</button>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+  <div id="alert-box"></div>
+  <div class="balance-row" id="balance-row"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">Supply vs Consumption — Monthly (Litres)</div>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#1a6b3c;"></div>Supply</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1a4f8a;"></div>Consumption</div>
+    </div>
+    <canvas id="chart" height="220" role="img" aria-label="Monthly supply vs consumption bar chart"></canvas>
+  </div>
+
+  <div class="divider"><span>Log</span></div>
+
+  <div class="toolbar">
+    <div class="toggle">
+      <button class="toggle-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="toggle-btn" onclick="setFilter('supply',this)">Supply</button>
+      <button class="toggle-btn" onclick="setFilter('consumption',this)">Consumption</button>
+    </div>
+    <select id="filter-gen" onchange="renderLog()">
+      <option value="">All generators</option>
+      <option value="GEN-A">GEN-A</option>
+      <option value="GEN-B">GEN-B</option>
+      <option value="GEN-C">GEN-C</option>
+      <option value="TANK-1">TANK-1</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Date</th><th>Type</th><th>Generator / Tank</th><th>Litres</th><th>Logged by</th><th>Note</th>
+      </tr></thead>
+      <tbody id="log-body"></tbody>
+      <tfoot><tr>
+        <td></td><td></td><td></td>
+        <td id="foot-total"></td>
+        <td colspan="2" id="foot-count"></td>
+      </tr></tfoot>
+    </table>
+    <div class="export-bar">
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">↓ Export CSV</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Log Entry</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" id="m-date"></div>
+      <div class="field"><label>Type</label>
+        <select id="m-type">
+          <option value="supply">Supply (diesel received)</option>
+          <option value="consumption">Consumption (gen. used)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Generator / Tank</label>
+        <select id="m-gen">
+          <option value="GEN-A">GEN-A — Main Hall</option>
+          <option value="GEN-B">GEN-B — Server Room</option>
+          <option value="GEN-C">GEN-C — ATM Court</option>
+          <option value="TANK-1">TANK-1 — Reserve</option>
+        </select>
+      </div>
+      <div class="field"><label>Litres</label><input type="number" id="m-litres" placeholder="e.g. 200" min="1"></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Logged by</label><input type="text" id="m-officer" placeholder="Officer name"></div>
+      <div class="field"><label>Note</label><input type="text" id="m-note" placeholder="Optional"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="submitLog()">Save</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
